@@ -1,0 +1,18 @@
+- name: Installer NGINX sur GCP
+  hosts: all
+  become: yes
+  tasks:
+    - name: Mise a jour cache APT
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Installer le paquet nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Demarrer et activer nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
